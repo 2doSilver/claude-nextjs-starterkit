@@ -9,7 +9,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { navigation } from "@/constants/navigation"
 import { useSidebarStore } from "@/stores/use-sidebar-store"
-import { useIsMobile } from "@/hooks/use-media-query"
+import { useIsMobile } from "@/hooks/use-mobile"
 
 function SidebarContent() {
   const pathname = usePathname()
@@ -55,7 +55,7 @@ export function Sidebar() {
 
   if (isMobile) {
     return (
-      <Sheet open={isOpen} onOpenChange={close}>
+      <Sheet open={isOpen} onOpenChange={(open) => !open && close()}>
         <SheetContent side="left" className="w-64 p-0">
           <Button
             variant="ghost"

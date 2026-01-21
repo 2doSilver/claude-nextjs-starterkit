@@ -33,7 +33,6 @@ import {
   CartesianGrid,
   Bar,
   BarChart,
-  ResponsiveContainer,
 } from "recharts"
 
 // 라인 차트 데이터
